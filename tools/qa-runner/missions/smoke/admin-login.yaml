@@ -1,0 +1,26 @@
+id: admin-login
+name: Admin can sign in and land on the dashboard
+pack: smoke
+role: admin
+area: auth
+risk: critical
+basePath: /
+steps:
+  - type: goto
+    path: /login
+  # TODO(app): replace with the real login form selectors. The deterministic
+  # hint below lets the PlaywrightAiAdapter execute this without an AI backend.
+  - type: action
+    instruction: Fill the admin email
+    deterministic: "fill:[data-test=login-email]::admin@example.com"
+  - type: action
+    instruction: Fill the admin password
+    deterministic: "fill:[data-test=login-password]::REPLACE_ME"
+  - type: action
+    instruction: Submit the login form
+    deterministic: "click:[data-test=login-submit]"
+  - type: assert
+    instruction: After login the URL contains /dashboard
+    urlContains: /dashboard
+  - type: visual_check
+    instruction: Confirm the dashboard is not blank, clipped, or visibly broken

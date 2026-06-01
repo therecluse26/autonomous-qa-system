@@ -1,0 +1,22 @@
+id: dashboard-load
+name: Dashboard renders for an authenticated admin
+pack: smoke
+role: admin
+area: dashboard
+risk: high
+basePath: /dashboard
+steps:
+  # Assumes tools/qa-runner/.auth/admin.json exists. If not present, the
+  # browser context starts unauthenticated and the assertion below will fail
+  # with a clear repro, producing a defect.
+  - type: goto
+    path: /dashboard
+  - type: assert
+    instruction: The dashboard URL stays on /dashboard (no redirect to /login)
+    urlContains: /dashboard
+  - type: assert
+    # TODO(app): point this at a selector that only renders for admins.
+    instruction: A primary navigation element is visible
+    selectorVisible: "[data-test=primary-nav]"
+  - type: visual_check
+    instruction: Confirm the dashboard layout is not blank, clipped, or visibly misaligned

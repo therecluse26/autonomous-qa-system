@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# QA runner artifacts (run outputs are large and machine-specific)
+artifacts/
+
+# Auth storage state (contains session cookies — never commit)
+tools/qa-runner/.auth/*.json
+
+# Playwright
+playwright-report/
+test-results/
+*.trace.zip
+
+# Env files
+.env
+.env.local
+.env.*.local
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*

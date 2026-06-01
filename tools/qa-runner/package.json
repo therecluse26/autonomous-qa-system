@@ -1,0 +1,33 @@
+{
+  "name": "@qa/runner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-based QA mission runner. Playwright deterministic base + clean adapter interfaces for Stagehand/Magnitude/Paperclip.",
+  "bin": {
+    "qa-runner": "./bin/qa-runner.mjs"
+  },
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "mission": "tsx src/cli.ts mission",
+    "pack": "tsx src/cli.ts pack",
+    "verify": "tsx src/cli.ts verify"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "playwright": "^1.48.0",
+    "yaml": "^2.6.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "@types/node": "^20.16.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20.10.0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "autonomous-qa-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Repo-integrated AI QA automation pipeline. Paperclip Routines/Agents call the QA runner to execute browser missions, capture artifacts, and emit defect JSON for downstream fix agents.",
+  "scripts": {
+    "qa:mission": "pnpm --filter @qa/runner exec tsx src/cli.ts mission",
+    "qa:pack": "pnpm --filter @qa/runner exec tsx src/cli.ts pack",
+    "qa:verify": "pnpm --filter @qa/runner exec tsx src/cli.ts verify",
+    "qa:build": "pnpm --filter @qa/runner run build",
+    "typecheck": "pnpm -r run typecheck"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=20.10.0"
+  }
+}

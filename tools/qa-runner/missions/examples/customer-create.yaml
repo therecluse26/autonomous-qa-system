@@ -1,0 +1,29 @@
+id: customer-create
+name: Admin can create a customer
+pack: examples
+role: admin
+area: customers
+risk: critical
+basePath: /customers
+steps:
+  - type: goto
+    path: /customers
+  - type: action
+    instruction: Open the create customer form
+    # TODO(app): swap for a stable selector.
+    deterministic: "click:[data-test=create-customer]"
+  - type: action
+    instruction: Fill out the customer form with valid test data
+    # TODO(app): replace with actual form selectors. Multiple field fills will
+    # need separate steps until the Stagehand adapter is wired and can handle
+    # a higher-level "fill the form" instruction.
+    deterministic: "fill:[data-test=customer-name]::Acme QA Test Corp"
+  - type: action
+    instruction: Submit the form
+    deterministic: "click:[data-test=customer-submit]"
+  - type: assert
+    instruction: Verify the customer was created successfully
+    urlContains: /customers/
+    selectorVisible: "[data-test=customer-detail-header]"
+  - type: visual_check
+    instruction: Confirm the customer detail page renders correctly
